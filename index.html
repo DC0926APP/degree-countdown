@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Degree countdown and costs</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Degree">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#12202e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout idea: one tall phone column, big countdown first, then one card per question asked. */
+:root{--bg:#eef1f4;--card:#fff;--ink:#14202b;--mute:#566574;--line:#d5dce3;--accent:#0c6b73;--accent-ink:#fff;--warn:#a85a00;--bar:#d5dce3;--disp:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1620;--card:#16212d;--ink:#e8eef3;--mute:#9aa9b7;--line:#2a3a4a;--accent:#4fc3cd;--accent-ink:#06222a;--warn:#f0b05a;--bar:#2a3a4a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1620;--card:#16212d;--ink:#e8eef3;--mute:#9aa9b7;--line:#2a3a4a;--accent:#4fc3cd;--accent-ink:#06222a;--warn:#f0b05a;--bar:#2a3a4a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;flex-direction:column;gap:2px}
+header p{margin:0;color:var(--mute);font-size:14px}
+header h1{font-size:20px;font-weight:600}
+.hero{background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:10px}
+.hero .big{font-size:84px;line-height:.95}
+.hero .lbl{font-size:15px;opacity:.9}
+.track{height:10px;border-radius:6px;background:rgba(255,255,255,.28);overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent-ink);border-radius:6px}
+.hero .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+</style>
+<header>
+  <h1>Degree countdown and costs</h1>
+  <p id="today"></p>
+</header>
+<section class="hero" aria-live="polite">
+  <div class="lbl">days left of the 3 year course</div>
+  <div class="big num" id="rem3">0</div>
+  <div class="track"><i id="bar3" style="width:0%"></i></div>
+  <div class="meta"><span id="elapsed"></span><span id="weeks"></span><span id="end3"></span></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:17px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.card h2 b{font-family:var(--disp);color:var(--accent);font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .v{font-size:26px;line-height:1.1}
+.tile .k{font-size:13px;color:var(--mute)}
+.note{margin:0;font-size:13px;color:var(--mute)}
+.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 0;border-top:1px solid var(--line)}
+th{font-weight:500;color:var(--mute)}
+td:last-child,th:last-child{text-align:right}
+</style>
+<section class="card" aria-labelledby="h1">
+  <h2 id="h1"><b>1</b> 3 year cost</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v num" id="c3">£0</span><span class="k">total if finished in 3 years</span></div>
+    <div class="tile"><span class="v num" id="d3">£0</span><span class="k">per day, all 3 years</span></div>
+    <div class="tile"><span class="v num" id="w3">£0</span><span class="k">per week</span></div>
+    <div class="tile"><span class="v num" id="soFar">£0</span><span class="k">built up so far</span></div>
+  </div>
+  <p class="note" id="net3"></p>
+</section>
+
+<section class="card" aria-labelledby="h2">
+  <h2 id="h2"><b>2</b> 4 year cost</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v num" id="c4">£0</span><span class="k">total if it takes 4 years</span></div>
+    <div class="tile"><span class="v num" id="x4">£0</span><span class="k">extra for the 4th year</span></div>
+    <div class="tile"><span class="v num" id="rem4">0</span><span class="k">days left to the 4 year end</span></div>
+    <div class="tile"><span class="v num" id="d4">£0</span><span class="k">per day, all 4 years</span></div>
+  </div>
+  <p class="note" id="end4"></p>
+</section>
+
+<section class="card" aria-labelledby="h3">
+  <h2 id="h3"><b>3</b> Repayments once earning</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v num" id="thr">£0</span><span class="k">earnings before repaying starts</span></div>
+    <div class="tile"><span class="v num" id="mo">£0</span><span class="k">per month at the salary below</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Yearly salary</th><th>Per month</th></tr></thead>
+    <tbody id="rtab"></tbody>
+  </table>
+  <p class="note" id="clear"></p>
+  <p class="note">Repayments are a percentage of pay above the threshold, taken from your pay. Interest is not included here, so check the real rate and write-off date for your loan on GOV.UK.</p>
+</section>
+
+<section class="card" aria-labelledby="h4">
+  <h2 id="h4"><b>4</b> Psychiatry budget</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v num" id="psy">£0</span><span class="k">4 year graduate medicine, total</span></div>
+    <div class="tile"><span class="v num" id="psyY">£0</span><span class="k">per year</span></div>
+    <div class="tile"><span class="v num" id="comb">£0</span><span class="k">with the 3 year degree</span></div>
+    <div class="tile"><span class="v num" id="combMo">£0</span><span class="k">per month repaid at the salary below</span></div>
+  </div>
+  <p class="note">Psychiatry needs a medical degree after the first degree, then about 8 more years of paid training. The earliest realistic consultant date is around 2041.</p>
+</section>
+
+<section class="card" aria-labelledby="h5">
+  <h2 id="h5"><b>5</b> Numbers worth adding</h2>
+  <table>
+    <tbody id="extra"></tbody>
+  </table>
+</section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+summary{padding:14px 0;font-weight:600;cursor:pointer;min-height:44px}
+summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.hint{font-size:12px;color:var(--mute)}
+</style>
+<details>
+  <summary>Change my numbers</summary>
+  <div class="form">
+    <label for="start">Course start date<input id="start" type="date"></label>
+    <label for="c3in">Total cost, 3 years (£)<input id="c3in" type="number" inputmode="decimal" min="0" step="100"></label>
+    <label for="c4in">Total cost, 4 years (£)<input id="c4in" type="number" inputmode="decimal" min="0" step="100"><span class="hint">Starts as the 3 year cost scaled up by a third. Replace it with your own figure.</span></label>
+    <label for="thrin">Repayment threshold (£ a year)<input id="thrin" type="number" inputmode="decimal" min="0" step="500"></label>
+    <label for="ratein">Repayment rate (% of pay above threshold)<input id="ratein" type="number" inputmode="decimal" min="0" step="0.5"></label>
+    <label for="salin">Salary to test (£ a year)<input id="salin" type="number" inputmode="decimal" min="0" step="500"></label>
+    <label for="psyT">Medicine tuition the student pays or borrows, 4 years (£)<input id="psyT" type="number" inputmode="decimal" min="0" step="100"><span class="hint">Based on the Nottingham 2026/27 split. Other schools differ.</span></label>
+    <label for="psyL">Medicine living costs, 4 years (£)<input id="psyL" type="number" inputmode="decimal" min="0" step="100"><span class="hint">A planning figure, set from the maximum maintenance loan.</span></label>
+    <label for="earned">Side income earned so far (£)<input id="earned" type="number" inputmode="decimal" min="0" step="10"></label>
+  </div>
+</details>
+<p class="note">Figures are estimates for planning, not financial advice. Check Student Finance England for the real numbers.</p>
+</main>
+
+<script>
+(function(){
+  var DEF={start:'2026-09-10',c3in:45000,c4in:60000,thrin:25000,ratein:9,salin:30000,psyT:27370,psyL:43320,earned:0};
+  var KEY='degree-countdown-v1',ids=Object.keys(DEF);
+  var $=function(i){return document.getElementById(i)};
+  var gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+  var n0=new Intl.NumberFormat('en-GB');
+  function money(x){return gbp.format(Math.round(x))}
+  function saved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(){try{var o={};ids.forEach(function(i){o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function parseDate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function addYears(d,y){return new Date(d.getFullYear()+y,d.getMonth(),d.getDate())}
+  function diff(a,b){return Math.round((a-b)/86400000)}
+  function fmtDate(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+  function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>=0?v:0}
+  function monthly(sal){return Math.max(0,sal-num('thrin'))*num('ratein')/100/12}
+
+  function render(){
+    var today=new Date();today.setHours(0,0,0,0);
+    var start=parseDate($('start').value||DEF.start);
+    var end3=addYears(start,3),end4=addYears(start,4);
+    var tot3=diff(end3,start),tot4=diff(end4,start);
+    var rem3=Math.max(0,diff(end3,today)),rem4=Math.max(0,diff(end4,today));
+    var el=Math.min(tot3,Math.max(0,diff(today,start)));
+    var c3=num('c3in'),c4=num('c4in');
+    $('today').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    $('rem3').textContent=n0.format(rem3);
+    $('bar3').style.width=(100*el/tot3).toFixed(1)+'%';
+    $('elapsed').textContent='Day '+n0.format(el)+' of '+n0.format(tot3)+' ('+Math.round(100*el/tot3)+'%)';
+    $('weeks').textContent=Math.ceil(rem3/7)+' weeks left';
+    $('end3').textContent='Ends '+fmtDate(end3);
+    $('c3').textContent=money(c3);
+    $('d3').textContent=money(c3/tot3);
+    $('w3').textContent=money(c3/tot3*7);
+    $('soFar').textContent=money(c3/tot3*el);
+    var earned=num('earned');
+    $('net3').textContent=earned>0?'After '+money(earned)+' of side income the 3 year cost is '+money(Math.max(0,c3-earned))+'.':'Add any side income under Change my numbers to see the cost it takes off.';
+    $('c4').textContent=money(c4);
+    $('x4').textContent=money(c4-c3);
+    $('rem4').textContent=n0.format(rem4);
+    $('d4').textContent=money(c4/tot4);
+    $('end4').textContent='A 4 year course would end on '+fmtDate(end4)+'.';
+    $('thr').textContent=money(num('thrin'));
+    var sal=num('salin');$('mo').textContent=money(monthly(sal));
+    var rows='';[25000,30000,35000,40000,50000].forEach(function(s){rows+='<tr><td>'+money(s)+'</td><td>'+money(monthly(s))+'</td></tr>'});
+    $('rtab').innerHTML=rows;
+    var m=monthly(sal);
+    $('clear').innerHTML=m>0?'At '+money(sal)+' a year, the 3 year cost of '+money(c3)+' would take about <b>'+(c3/m/12).toFixed(1)+' years</b> to repay before interest.':'At '+money(sal)+' a year nothing is repaid yet.';
+    var psy=num('psyT')+num('psyL');
+    $('psy').textContent=money(psy);
+    $('psyY').textContent=money(psy/4);
+    $('comb').textContent=money(c3+psy);
+    $('combMo').textContent=money(monthly(sal));
+    var ex=[
+      ['Days gone so far',n0.format(el)],
+      ['Weeks left (3 year)',String(Math.ceil(rem3/7))],
+      ['Months left (3 year)',(rem3/30.44).toFixed(1)],
+      ['Cost of the 4th year, per day',money((c4-c3)/Math.max(1,tot4-tot3))],
+      ['Still to run (3 year)',money(c3-c3/tot3*el)],
+      ['Total debt, 3 year degree plus medicine',money(c3+psy)],
+      ['Side income needed per week to cover 10%',money(c3*0.1/(tot3/7))],
+      ['Side income earned so far',money(earned)]
+    ];
+    $('extra').innerHTML=ex.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('');
+  }
+
+  var s=saved();
+  ids.forEach(function(i){$(i).value=(s[i]!==undefined&&s[i]!=='')?s[i]:DEF[i];$(i).addEventListener('input',function(){save();render()})});
+  render();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+  setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
