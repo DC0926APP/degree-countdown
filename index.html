@@ -91,7 +91,7 @@ td:last-child,th:last-child{text-align:right}
   <h2 id="h3"><b>3</b> Repayments once earning</h2>
   <div class="tiles">
     <div class="tile"><span class="v num" id="thr">£0</span><span class="k">earnings before repaying starts</span></div>
-    <div class="tile"><span class="v num" id="mo">£0</span><span class="k">per month at the salary below</span></div>
+    <div class="tile"><span class="v num" id="mo">£0</span><span class="k" id="moK">per month at the test salary</span></div>
   </div>
   <table>
     <thead><tr><th>Yearly salary</th><th>Per month</th></tr></thead>
@@ -106,17 +106,98 @@ td:last-child,th:last-child{text-align:right}
   <div class="tiles">
     <div class="tile"><span class="v num" id="psy">£0</span><span class="k">4 year graduate medicine, total</span></div>
     <div class="tile"><span class="v num" id="psyY">£0</span><span class="k">per year</span></div>
-    <div class="tile"><span class="v num" id="comb">£0</span><span class="k">with the 3 year degree</span></div>
-    <div class="tile"><span class="v num" id="combMo">£0</span><span class="k">per month repaid at the salary below</span></div>
+    <div class="tile"><span class="v num" id="comb">£0</span><span class="k">3 year degree and medicine added together</span></div>
+    <div class="tile"><span class="v num" id="combMo">£0</span><span class="k" id="combK">a month repaid on that total at the test salary</span></div>
   </div>
   <p class="note">Psychiatry needs a medical degree after the first degree, then about 8 more years of paid training. The earliest realistic consultant date is around 2041.</p>
 </section>
 
 <section class="card" aria-labelledby="h5">
-  <h2 id="h5"><b>5</b> Numbers worth adding</h2>
+  <h2 id="h5"><b>5</b> More numbers</h2>
   <table>
     <tbody id="extra"></tbody>
   </table>
+</section>
+
+<style>
+.month{gap:10px}
+.month .idea{font-size:18px;line-height:1.35;font-weight:600;margin:0}
+.month .why{margin:0;font-size:14px;color:var(--mute)}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;color:var(--ink)}
+.check input{width:26px;height:26px;min-height:0;accent-color:var(--accent);flex:none}
+.row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn2{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+.btn2:focus-visible,.links a:focus-visible,.call a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card h3{font-size:14px;font-weight:600;color:var(--mute);margin:8px 0 0;text-transform:none}
+.links{display:flex;flex-direction:column}
+.links a{display:block;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.links a b{display:block;font-weight:600;color:var(--accent);font-size:15px}
+.links a span{display:block;font-size:13px;color:var(--mute)}
+.call{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.call a{color:var(--accent);font-weight:600}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.addform select{width:auto;flex:1 1 140px}
+.ideabox{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tlist li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:6px}
+.trow{display:flex;gap:12px;align-items:flex-start}
+.trow input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--accent);flex:none;margin-top:2px}
+.trow .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px;color:var(--mute)}
+.tmeta{font-size:13px;color:var(--mute);margin:0 0 0 38px;overflow-wrap:anywhere}
+.tbtns{display:flex;gap:8px;margin-left:38px;flex-wrap:wrap}
+.tbtns .btn2{min-height:36px;padding:4px 12px;font-size:13px}
+.noteed{margin-left:38px;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}
+.gc{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.gdots{display:flex;flex-direction:column-reverse;gap:3px;min-height:60px;justify-content:flex-start}
+.gd{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.gd.c-money{background:#c27a00}.gd.c-experience{background:var(--accent)}.gd.c-careers{background:#7a5bd1}.gd.c-study{background:#2c7be5}.gd.c-wellbeing{background:#2a9d5c}
+.gl{font-size:10px;color:var(--mute)}
+#recBox{font-size:13px}
+
+</style>
+<section class="card month" aria-labelledby="hm">
+  <h2 id="hm"><b>&#9679;</b> My log</h2>
+  <label for="course">My course
+    <select id="course">
+      <option value="psychology">Psychology</option>
+      <option value="business">Business</option>
+      <option value="engineering">Engineering</option>
+      <option value="nursing">Nursing and health</option>
+      <option value="other">Something else</option>
+    </select>
+  </label>
+  <div class="ideabox">
+    <p class="note">An idea for this month</p>
+    <p class="idea" id="mIdea"></p>
+    <p class="why" id="mWhy"></p>
+    <div class="row2"><button class="btn2" id="mAdd" type="button">Add to my list</button><button class="btn2" id="mNext" type="button">A different idea</button></div>
+  </div>
+  <h3>My list</h3>
+  <ul class="tlist" id="tList"></ul>
+  <p class="note" id="tEmpty">Nothing here yet. Add the idea above, or write your own below.</p>
+  <form id="addForm" class="addform" autocomplete="off">
+    <label for="newTask">Add my own<input id="newTask" type="text" maxlength="120" placeholder="For example: ask about a summer placement"></label>
+    <div class="row2">
+      <select id="newCat" aria-label="Type of task">
+        <option value="experience">Experience</option>
+        <option value="careers">Careers</option>
+        <option value="money">Money</option>
+        <option value="study">Study</option>
+        <option value="wellbeing">Wellbeing</option>
+      </select>
+      <button class="btn2" type="submit">Add task</button>
+    </div>
+  </form>
+  <h3>My year so far</h3>
+  <div class="grid" id="grid" role="img" aria-label="Tasks done in each of the last 12 months"></div>
+  <p class="note" id="catSum"></p>
+  <div class="row2"><button class="btn2" id="copyRec" type="button">Copy my record</button><button class="btn2" id="clearLog" type="button">Clear my log</button></div>
+  <textarea id="recBox" readonly rows="8" hidden aria-label="My record, ready to copy"></textarea>
+  <p class="note" id="recMsg"></p>
+  <p class="note">Saved on this phone or browser only. Nobody else can see it unless you copy your record and send it. Small steps count, and a quiet month is fine.</p>
 </section>
 
 <style>
@@ -127,6 +208,8 @@ summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outlin
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 .hint{font-size:12px;color:var(--mute)}
+#reset{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:10px 12px;cursor:pointer}
+#reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <details>
   <summary>Change my numbers</summary>
@@ -137,17 +220,47 @@ input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1
     <label for="thrin">Repayment threshold (£ a year)<input id="thrin" type="number" inputmode="decimal" min="0" step="500"></label>
     <label for="ratein">Repayment rate (% of pay above threshold)<input id="ratein" type="number" inputmode="decimal" min="0" step="0.5"></label>
     <label for="salin">Salary to test (£ a year)<input id="salin" type="number" inputmode="decimal" min="0" step="500"></label>
-    <label for="psyT">Medicine tuition the student pays or borrows, 4 years (£)<input id="psyT" type="number" inputmode="decimal" min="0" step="100"><span class="hint">Based on the Nottingham 2026/27 split. Other schools differ.</span></label>
-    <label for="psyL">Medicine living costs, 4 years (£)<input id="psyL" type="number" inputmode="decimal" min="0" step="100"><span class="hint">A planning figure, set from the maximum maintenance loan.</span></label>
+    <label for="psyT">Medicine tuition, 4 years (£)<input id="psyT" type="number" inputmode="decimal" min="0" step="100"><span class="hint">Full fee for 4 years at the 2026/27 maximum (£9,790 a year). The NHS pays part of years 2 to 4 for eligible students, which would lower this.</span></label>
+    <label for="psyL">Medicine living costs, 4 years (£)<input id="psyL" type="number" inputmode="decimal" min="0" step="100"><span class="hint">A planning figure for rent, food and travel, about £11,500 a year. Real costs vary and are higher in London.</span></label>
     <label for="earned">Side income earned so far (£)<input id="earned" type="number" inputmode="decimal" min="0" step="10"></label>
+    <button id="reset" type="button">Put back the original numbers</button>
   </div>
 </details>
-<p class="note">Figures are estimates for planning, not financial advice. Check Student Finance England for the real numbers.</p>
+
+<section class="card" aria-labelledby="hs">
+  <h2 id="hs"><b>+</b> Help and useful links</h2>
+  <p class="note">Free sites that students often find useful. They open in a new tab. Last checked 20 December 2026. At another university, look for its own careers and wellbeing pages.</p>
+  <h3>Money</h3>
+  <div class="links">
+    <a href="https://www.gov.uk/student-finance" target="_blank" rel="noopener noreferrer"><b>Student Finance (GOV.UK)</b><span>Your loan, payments and any changes</span></a>
+    <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer"><b>Repaying your student loan (GOV.UK)</b><span>When you repay and how much</span></a>
+    <a href="https://www.moneysavingexpert.com/students/student-budgeting-planner/" target="_blank" rel="noopener noreferrer"><b>Student budgeting planner</b><span>MoneySavingExpert: work out what you can spend each week</span></a>
+    <a href="https://www.prospects.ac.uk/applying-for-university/university-life/saving-money-as-a-student/" target="_blank" rel="noopener noreferrer"><b>Saving money as a student</b><span>Prospects: budgeting, banking and side income</span></a>
+  </div>
+  <h3>Experience and careers (Northumbria)</h3>
+  <div class="links">
+    <a href="https://northumbria.ac.uk/study-at-northumbria/planning-your-career/careers-and-employment/thinking-of-studying-at-northumbria" target="_blank" rel="noopener noreferrer"><b>Graduate Futures</b><span>Careers advice, CV help, part-time jobs and placements</span></a>
+    <a href="https://northumbria.ac.uk/study-at-northumbria/planning-your-career/volunteering" target="_blank" rel="noopener noreferrer"><b>Volunteer Northumbria</b><span>Volunteering on and off campus, free to join</span></a>
+  </div>
+  <h3>Looking after yourself</h3>
+  <div class="links">
+    <a href="https://www.studentminds.org.uk" target="_blank" rel="noopener noreferrer"><b>Student Minds</b><span>The UK student mental health charity: guides and peer support</span></a>
+    <a href="https://www.mind.org.uk/information-support/tips-for-everyday-living/student-life/support-and-treatment/" target="_blank" rel="noopener noreferrer"><b>Mind: student life</b><span>Where to find support while you study</span></a>
+  </div>
+  <h3>If you need to talk to someone now</h3>
+  <div class="call">
+    <span>Samaritans: call <a href="tel:116123">116 123</a>, free, any time</span>
+    <span>Shout: text SHOUT to 85258, free, any time</span>
+    <span>NHS 111: call <a href="tel:111">111</a> and choose option 2 for mental health</span>
+    <span>In an emergency, call <a href="tel:999">999</a></span>
+  </div>
+</section>
+<p class="note">Figures are estimates for planning, not financial advice. Check Student Finance England for the real numbers. Links go to outside websites.</p>
 </main>
 
 <script>
 (function(){
-  var DEF={start:'2026-09-10',c3in:45000,c4in:60000,thrin:25000,ratein:9,salin:30000,psyT:27370,psyL:43320,earned:0};
+  var DEF={start:'2026-09-10',c3in:45000,c4in:60000,thrin:25000,ratein:9,salin:30000,psyT:39160,psyL:45840,earned:0};
   var KEY='degree-countdown-v1',ids=Object.keys(DEF);
   var $=function(i){return document.getElementById(i)};
   var gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
@@ -188,7 +301,7 @@ input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1
     $('d4').textContent=money(c4/tot4);
     $('end4').textContent='A 4 year course would end on '+fmtDate(end4)+'.';
     $('thr').textContent=money(num('thrin'));
-    var sal=num('salin');$('mo').textContent=money(monthly(sal));
+    var sal=num('salin');$('mo').textContent=money(monthly(sal));$('moK').textContent='per month at '+money(sal)+' pay';
     var rows='';[25000,30000,35000,40000,50000].forEach(function(s){rows+='<tr><td>'+money(s)+'</td><td>'+money(monthly(s))+'</td></tr>'});
     $('rtab').innerHTML=rows;
     var m=monthly(sal);
@@ -197,15 +310,13 @@ input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1
     $('psy').textContent=money(psy);
     $('psyY').textContent=money(psy/4);
     $('comb').textContent=money(c3+psy);
-    $('combMo').textContent=money(monthly(sal));
+    $('combMo').textContent=money(monthly(sal));$('combK').textContent='a month repaid at '+money(sal)+' pay';
     var ex=[
       ['Days gone so far',n0.format(el)],
-      ['Weeks left (3 year)',String(Math.ceil(rem3/7))],
-      ['Months left (3 year)',(rem3/30.44).toFixed(1)],
-      ['Cost of the 4th year, per day',money((c4-c3)/Math.max(1,tot4-tot3))],
-      ['Still to run (3 year)',money(c3-c3/tot3*el)],
-      ['Total debt, 3 year degree plus medicine',money(c3+psy)],
-      ['Side income needed per week to cover 10%',money(c3*0.1/(tot3/7))],
+      ['Weeks left of the 3 year course',String(Math.ceil(rem3/7))],
+      ['Months left of the 3 year course',(rem3/30.44).toFixed(1)],
+      ['Course cost still to come',money(c3-c3/tot3*el)],
+      ['Extra cost if it takes a 4th year',money(c4-c3)],
       ['Side income earned so far',money(earned)]
     ];
     $('extra').innerHTML=ex.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('');
@@ -213,9 +324,130 @@ input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1
 
   var s=saved();
   ids.forEach(function(i){$(i).value=(s[i]!==undefined&&s[i]!=='')?s[i]:DEF[i];$(i).addEventListener('input',function(){save();render()})});
+  $('reset').addEventListener('click',function(){ids.forEach(function(i){$(i).value=DEF[i]});try{localStorage.removeItem(KEY)}catch(e){}render()});
   render();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
   setInterval(render,60000);
+})();
+</script>
+<script>
+(function(){
+  var KEY='degree-log-v1';
+  var CATS={money:'Money',experience:'Experience',careers:'Careers',study:'Study',wellbeing:'Wellbeing'};
+  var GENERAL=[
+    ['Book a 15 minute chat with the university careers service.','Ask what is available for your course this year. It is free and nobody expects you to have a plan yet.','careers'],
+    ['Sign up for job alerts on your university jobs board.','Part-time work builds a CV and helps with money. One alert is enough to start.','money'],
+    ['Go to one society taster or event at the Students\' Union.','Meeting people outside your course is how many students hear about work and volunteering first.','experience'],
+    ['Ask one person who does a job you find interesting about it, for 15 minutes.','A lecturer, a family friend or someone you find online. Ask what a normal week looks like.','careers'],
+    ['Add one thing you have done this term to your CV.','Anything counts: a project, a shift, volunteering, a club role. Keep it short.','careers'],
+    ['Do one volunteering session.','Volunteering counts as experience, and a few hours is enough for a first go.','experience'],
+    ['Check the numbers on this page against your Student Finance letter.','Change them under "Change my numbers" so the page matches your own situation.','money'],
+    ['Look up one placement or internship you could apply for next year.','You do not have to apply yet. Just find out when applications open.','experience'],
+    ['Spend 30 minutes making a weekly budget.','The planner under Help and useful links walks you through it.','money'],
+    ['Do one thing this week that is just for you.','Sleep, a walk, time with a friend. Looking after yourself is part of the plan.','wellbeing']
+  ];
+  var BYCOURSE={
+    psychology:[
+      ['Find one volunteering role in a mental health or community setting.','Direct experience with people is what many psychology jobs and further courses ask for.','experience'],
+      ['Look up what "Graduate Basis for Chartered membership" means for your degree.','It is the British Psychological Society\'s test of whether a degree qualifies you for further psychology training. Ask your course team too.','study'],
+      ['Ask a lecturer how the final-year research project works and what skills it builds.','Research and data skills are useful in almost every graduate job.','study']
+    ],
+    business:[
+      ['Look for a short internship or industry day in a field you like.','Even a day of shadowing gives you something real to talk about.','experience'],
+      ['Follow three employers you like and note what they ask for in graduate roles.','It shows you what to build over the next two years.','careers']
+    ],
+    engineering:[
+      ['Look up placement year options and when applications open.','Many engineering employers hire from their placement students first.','experience'],
+      ['Check which professional body accredits your course.','It affects how you can become a chartered engineer later.','careers'],
+      ['Join an engineering or maker society.','Projects with others make good CV stories.','experience']
+    ],
+    nursing:[
+      ['Ask the placement team how placements are matched and what to prepare.','Knowing the process early takes the worry out of it.','study'],
+      ['Keep a short note of what you learn on each placement shift.','Short notes make reflection and job applications much easier.','study'],
+      ['Volunteer in a care or community setting for a few hours.','It builds confidence and shows commitment.','experience']
+    ],
+    other:[]
+  };
+  var $=function(i){return document.getElementById(i)};
+  var now=new Date(),base=now.getFullYear()*12+now.getMonth();
+  var st={course:'psychology',off:0,offMonth:base,tasks:[]};
+  try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.tasks&&raw.course)st=raw}catch(e){}
+  if(st.offMonth!==base){st.off=0;st.offMonth=base}
+  var open=null,confirmId=null,confirmClear=false;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function ymd(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+  function pdate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function say(s){return pdate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+  function el(tag,props,kids){var e=document.createElement(tag);if(props)for(var k in props){if(k==='text')e.textContent=props[k];else if(k==='cls')e.className=props[k];else e.setAttribute(k,props[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+  function pool(){return (BYCOURSE[st.course]||[]).concat(GENERAL)}
+  function idea(){var p=pool();return p[(base+st.off)%p.length]}
+  function drawIdea(){var a=idea();$('mIdea').textContent=a[0];$('mWhy').textContent=a[1]}
+  function drawList(){
+    var ul=$('tList');ul.innerHTML='';
+    var tasks=st.tasks.slice().sort(function(a,b){if(!!a.done!==!!b.done)return a.done?1:-1;return (b.created||'').localeCompare(a.created||'')});
+    $('tEmpty').hidden=tasks.length>0;
+    tasks.forEach(function(t){
+      var cb=el('input',{type:'checkbox',id:'cb-'+t.id,'aria-label':'Done: '+t.title});cb.checked=!!t.done;
+      cb.addEventListener('change',function(){if(cb.checked){t.done=ymd(new Date());open=t.id}else{t.done=null;if(open===t.id)open=null}save();draw()});
+      var tt=el('label',{cls:'tt',for:'cb-'+t.id},[el('span',{cls:'tag',text:CATS[t.cat]||'Task'}),document.createTextNode(t.title)]);
+      var li=el('li',null,[el('div',{cls:'trow'},[cb,tt])]);
+      if(t.done)li.appendChild(el('p',{cls:'tmeta',text:'Done '+say(t.done)+(t.note?'. '+t.note:'')}));
+      var btns=el('div',{cls:'tbtns'});
+      if(t.done){var nb=el('button',{type:'button',cls:'btn2',text:t.note?'Edit note':'Add a note'});nb.addEventListener('click',function(){open=(open===t.id?null:t.id);draw()});btns.appendChild(nb)}
+      var rb=el('button',{type:'button',cls:'btn2',text:confirmId===t.id?'Tap again to remove':'Remove'});
+      rb.addEventListener('click',function(){if(confirmId===t.id){st.tasks=st.tasks.filter(function(x){return x.id!==t.id});confirmId=null;save();draw()}else{confirmId=t.id;draw()}});
+      btns.appendChild(rb);li.appendChild(btns);
+      if(open===t.id&&t.done){
+        var ta=el('textarea',{rows:'3',maxlength:'300','aria-label':'Note for: '+t.title,placeholder:'What happened? Where is any proof kept, for example an email or certificate?'});ta.value=t.note||'';
+        var sv=el('button',{type:'button',cls:'btn2',text:'Save note'});
+        sv.addEventListener('click',function(){t.note=ta.value.trim();open=null;save();draw()});
+        li.appendChild(el('div',{cls:'noteed'},[ta,sv]));
+      }
+      ul.appendChild(li);
+    });
+  }
+  function drawGrid(){
+    var g=$('grid');g.innerHTML='';var months=[];
+    for(var i=11;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d)}
+    var counts={},total=0;
+    months.forEach(function(d){
+      var key=d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1);
+      var done=st.tasks.filter(function(t){return t.done&&t.done.slice(0,7)===key});
+      var dots=el('div',{cls:'gdots'});
+      done.slice(0,6).forEach(function(t){dots.appendChild(el('span',{cls:'gd c-'+t.cat,title:CATS[t.cat]+': '+t.title}))});
+      done.forEach(function(t){counts[t.cat]=(counts[t.cat]||0)+1;total++});
+      var lab=d.toLocaleDateString('en-GB',{month:'short'}).slice(0,3);
+      g.appendChild(el('div',{cls:'gc'},[dots,el('span',{cls:'gl',text:lab+(done.length>6?' +'+(done.length-6):'')})]));
+    });
+    var parts=[];for(var c in CATS)if(counts[c])parts.push(counts[c]+' '+CATS[c].toLowerCase());
+    $('catSum').textContent=total?('Done in the last 12 months: '+total+' ('+parts.join(', ')+').'):'Nothing logged yet. Each task you tick shows up here as a dot.';
+  }
+  function record(){
+    var done=st.tasks.filter(function(t){return t.done}).sort(function(a,b){return a.done.localeCompare(b.done)});
+    var todo=st.tasks.filter(function(t){return !t.done});
+    var lines=['My progress log, from the Degree countdown page, '+now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),'Course: '+$('course').options[$('course').selectedIndex].text,'','Done ('+done.length+'):'];
+    if(!done.length)lines.push('- nothing yet');
+    done.forEach(function(t){lines.push('- '+say(t.done)+' ['+(CATS[t.cat]||'Task')+'] '+t.title.replace(/\.$/,'')+(t.note?'. Note: '+t.note:''))});
+    lines.push('','Still to do ('+todo.length+'):');
+    if(!todo.length)lines.push('- nothing on the list');
+    todo.forEach(function(t){lines.push('- ['+(CATS[t.cat]||'Task')+'] '+t.title)});
+    return lines.join('\n');
+  }
+  function draw(){$('course').value=st.course;drawIdea();drawList();drawGrid();$('clearLog').textContent=confirmClear?'Tap again to clear everything':'Clear my log'}
+  function add(title,cat){title=(title||'').trim();if(!title)return;st.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:title.slice(0,120),cat:cat,created:ymd(new Date()),done:null,note:''});save();draw()}
+  $('course').addEventListener('change',function(){st.course=$('course').value;st.off=0;save();draw()});
+  $('mNext').addEventListener('click',function(){st.off=(st.off+1)%pool().length;save();drawIdea()});
+  $('mAdd').addEventListener('click',function(){var a=idea();add(a[0],a[2]);st.off=(st.off+1)%pool().length;save();drawIdea()});
+  $('addForm').addEventListener('submit',function(e){e.preventDefault();add($('newTask').value,$('newCat').value);$('newTask').value=''});
+  $('copyRec').addEventListener('click',function(){
+    var box=$('recBox');box.value=record();box.hidden=false;box.focus();box.select();
+    var ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value);ok=true}}catch(e){}
+    if(!ok){try{ok=document.execCommand('copy')}catch(e){}}
+    $('recMsg').textContent=ok?'Copied. Paste it into an email or message.':'Select the text above and copy it, then paste it into an email or message.';
+  });
+  $('clearLog').addEventListener('click',function(){if(confirmClear){st.tasks=[];confirmClear=false;open=null;save();draw()}else{confirmClear=true;draw()}});
+  draw();
+  window.__degreeLog={record:record};
 })();
 </script>
 </body>
